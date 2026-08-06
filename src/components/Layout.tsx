@@ -34,7 +34,7 @@ export default function Layout({
              Help Study Abroad
           </Typography>
 
-          <Stack direction="row" spacing={1}>
+          <Stack  direction={{ xs: "column", sm: "row" }} spacing={1}>
             <Button
               component={Link}
               href="/dashboard"

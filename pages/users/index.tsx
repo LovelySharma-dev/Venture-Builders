@@ -63,7 +63,7 @@ export default function UsersPage() {
           <Typography variant="h5" gutterBottom>
             Users
           </Typography>
-          <Paper sx={{ p: 2 }}>
+          <Paper sx={{ p: 2, overflowX: "auto" }}>
             <Box sx={{ display: "flex", gap: 2, mb: 2 }}>
               <TextField
                 placeholder="Search users"
