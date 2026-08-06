@@ -9,7 +9,12 @@ import {
   Button,
   Grid,
   Alert,
+  Chip,
+  Rating,
+  Stack,
+  CircularProgress,
 } from "@mui/material";
+import Carousel from "react-material-ui-carousel";
 import Link from "next/link";
 import { useRouter } from "next/router";
 import Layout from "../../src/components/Layout";
@@ -25,14 +30,24 @@ export default function ProductDetail() {
   useEffect(() => {
     if (!id) return;
     setLoading(true);
-    getProductById(id).then((p) => setProduct(p));
-    setLoading(false);
+    getProductById(id).then((p) => {
+      setProduct(p);
+      setLoading(false);
+    });
   }, [id, getProductById]);
 
   if (loading) {
     return (
       <Protected>
-        <Container sx={{ mt: 4, textAlign: "center" }}>Loading...</Container>
+        <Container
+          sx={{
+            mt: 4,
+            display: "flex",
+            justifyContent: "center",
+          }}
+        >
+          <CircularProgress />
+        </Container>
       </Protected>
     );
   }
@@ -57,39 +72,41 @@ export default function ProductDetail() {
           <Paper sx={{ p: 3, mt: 2 }}>
             <Grid container spacing={2}>
               <Grid item xs={12} md={6}>
-                <Box sx={{ display: "flex", gap: 1, flexWrap: "wrap" }}>
-                  {product.images?.map((src: string, idx: number) => (
+                <Carousel autoPlay={false} navButtonsAlwaysVisible>
+                  {product.images?.map((img: string) => (
                     <Box
-                      key={idx}
+                      key={img}
                       component="img"
-                      src={src}
+                      src={img}
                       sx={{
-                        width: 160,
-                        height: 120,
-                        objectFit: "cover",
-                        borderRadius: 1,
+                        width: "100%",
+                        height: 350,
+                        objectFit: "contain",
+                        borderRadius: 2,
                       }}
                     />
                   ))}
-                </Box>
+                </Carousel>
               </Grid>
               <Grid item xs={12} md={6}>
                 <Typography variant="h5">{product.title}</Typography>
-                <Typography variant="subtitle1">
-                  ${product.price} • {product.category}
-                </Typography>
-                <Typography sx={{ mt: 2 }}>{product.description}</Typography>
-                <Box sx={{ mt: 2 }}>
-                  <Typography>
-                    <strong>Rating:</strong> {product.rating}
-                  </Typography>
+                <Stack spacing={2} sx={{ mt: 2 }}>
+                  <Typography variant="h5">{product.title}</Typography>
+
+                  <Typography>{product.description}</Typography>
+
+                  <Stack direction="row" spacing={1} flexWrap="wrap">
+                    <Chip label={`$${product.price}`} color="success" />
+                    <Chip label={product.category} color="primary" />
+                    <Chip label={product.brand} variant="outlined" />
+                  </Stack>
+
+                  <Rating value={product.rating} precision={0.5} readOnly />
+
                   <Typography>
                     <strong>Stock:</strong> {product.stock}
                   </Typography>
-                  <Typography>
-                    <strong>Brand:</strong> {product.brand}
-                  </Typography>
-                </Box>
+                </Stack>
               </Grid>
             </Grid>
           </Paper>
