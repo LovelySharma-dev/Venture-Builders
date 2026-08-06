@@ -13,7 +13,9 @@ import {
   TextField,
   Paper,
   Box,
-  Skeleton
+  Skeleton,
+  Avatar,
+  Stack,
 } from "@mui/material";
 import Link from "next/link";
 import debounce from "lodash.debounce";
@@ -105,8 +107,23 @@ export default function UsersPage() {
                     {list.map((u: any) => (
                       <TableRow key={u.id}>
                         <TableCell>
-                          <Link href={`/users/${u.id}`}>
-                            {u.firstName} {u.lastName}
+                          <Link
+                            href={`/users/${u.id}`}
+                            style={{ textDecoration: "none", color: "inherit" }}
+                          >
+                            <Stack
+                              direction="row"
+                              spacing={2}
+                              alignItems="center"
+                            >
+                              <Avatar
+                                src={u.image}
+                                alt={`${u.firstName} ${u.lastName}`}
+                              />
+                              <span>
+                                {u.firstName} {u.lastName}
+                              </span>
+                            </Stack>
                           </Link>
                         </TableCell>
 
