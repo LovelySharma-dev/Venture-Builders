@@ -2,6 +2,13 @@ import create from "zustand";
 import axios from "axios";
 
 type Product = any;
+type Category = {
+  slug: string;
+  name: string;
+  url: string;
+};
+
+
 
 type ProductsState = {
   list: Product[];
@@ -11,7 +18,7 @@ type ProductsState = {
   loading: boolean;
   query: string;
   category?: string;
-  categories: string[];
+  categories: Category[];
   cache: Record<string, { ts: number; data: any }>;
   fetchProducts: (page?: number, limit?: number, query?: string, category?: string) => Promise<void>;
   getProductById: (id: number) => Promise<Product | null>;
@@ -77,11 +84,14 @@ export const useProductsStore = create<ProductsState>((set, get) => ({
     }
   },
   fetchCategories: async () => {
-    try {
-      const res = await axios.get("https://dummyjson.com/products/categories");
-      set({ categories: res.data });
-    } catch (err) {
-      console.error(err);
-    }
-  },
+  try {
+    const res = await axios.get("https://dummyjson.com/products/categories");
+
+    console.log("Categories:", res.data); 
+
+    set({ categories: res.data });
+  } catch (err) {
+    console.error(err);
+  }
+},
 }));

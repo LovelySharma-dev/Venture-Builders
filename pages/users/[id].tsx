@@ -4,6 +4,7 @@ import { useUsersStore } from "../../src/stores/useUsersStore";
 import { Protected } from "../../src/components/Protected";
 import { Container, Typography, Paper, Box, Button } from "@mui/material";
 import Link from "next/link";
+import Layout from "../../src/components/Layout";
 
 export default function UserDetail() {
   const router = useRouter();
@@ -28,7 +29,8 @@ export default function UserDetail() {
 
   return (
     <Protected>
-      <Container sx={{ mt: 4 }}>
+      <Layout>
+        <Container sx={{ mt: 4 }}>
         <Link href="/users"><Button variant="outlined">Back to Users</Button></Link>
         <Paper sx={{ p: 3, mt: 2 }}>
           <Typography variant="h5">{user.firstName} {user.lastName}</Typography>
@@ -41,6 +43,7 @@ export default function UserDetail() {
           </Box>
         </Paper>
       </Container>
+      </Layout>
     </Protected>
   );
 }
