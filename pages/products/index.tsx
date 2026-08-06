@@ -46,7 +46,7 @@ export default function ProductsPage() {
     fetchCategories();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
-
+// Debounce search requests to reduce API calls while typing.
   const onSearch = useCallback(
     debounce((value: string) => {
       fetchProducts(0, limit, value, undefined);
