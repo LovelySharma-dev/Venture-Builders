@@ -15,6 +15,7 @@ import {
   Box,
   CircularProgress,
   Pagination,
+  Skeleton,
 } from "@mui/material";
 import Link from "next/link";
 import debounce from "lodash.debounce";
@@ -46,7 +47,7 @@ export default function ProductsPage() {
     fetchCategories();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
-// Debounce search requests to reduce API calls while typing.
+  // Debounce search requests to reduce API calls while typing.
   const onSearch = useCallback(
     debounce((value: string) => {
       fetchProducts(0, limit, value, undefined);
@@ -90,7 +91,13 @@ export default function ProductsPage() {
 
           {loading ? (
             <Box sx={{ display: "flex", justifyContent: "center", p: 6 }}>
-              <CircularProgress />
+              <Grid container spacing={2}>
+                {[1, 2, 3, 4, 5, 6].map((i) => (
+                  <Grid item xs={12} sm={6} md={4} key={i}>
+                    <Skeleton variant="rounded" height={250} />
+                  </Grid>
+                ))}
+              </Grid>
             </Box>
           ) : (
             <>
