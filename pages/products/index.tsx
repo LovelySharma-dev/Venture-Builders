@@ -90,7 +90,7 @@ export default function ProductsPage() {
           </Box>
 
           {loading ? (
-            <Box sx={{ display: "flex", justifyContent: "center", p: 6 }}>
+            <Box sx={{ p: 6 }}>
               <Grid container spacing={2}>
                 {[1, 2, 3, 4, 5, 6].map((i) => (
                   <Grid item xs={12} sm={6} md={4} key={i}>
@@ -98,6 +98,14 @@ export default function ProductsPage() {
                   </Grid>
                 ))}
               </Grid>
+            </Box>
+          ) : list.length === 0 ? (
+            <Box sx={{ textAlign: "center", py: 8 }}>
+              <Typography variant="h5">No products found</Typography>
+
+              <Typography color="text.secondary" sx={{ mt: 1 }}>
+                Try another search term or category.
+              </Typography>
             </Box>
           ) : (
             <>
@@ -111,9 +119,12 @@ export default function ProductsPage() {
                         image={p.thumbnail || p.images?.[0]}
                         alt={p.title}
                       />
+
                       <CardContent>
                         <Typography variant="subtitle1">{p.title}</Typography>
+
                         <Typography variant="body2">${p.price}</Typography>
+
                         <Stack spacing={1} sx={{ mt: 1 }}>
                           <Chip
                             label={
@@ -133,6 +144,7 @@ export default function ProductsPage() {
                           />
                         </Stack>
                       </CardContent>
+
                       <CardActions>
                         <Link href={`/products/${p.id}`} passHref>
                           <Button size="small">View</Button>
