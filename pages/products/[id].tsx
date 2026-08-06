@@ -4,6 +4,7 @@ import { useProductsStore } from "../../src/stores/useProductsStore";
 import { Container, Paper, Typography, Box, Button, Grid } from "@mui/material";
 import Link from "next/link";
 import { useRouter } from "next/router";
+import Layout from "../../src/components/Layout";
 
 export default function ProductDetail() {
   const router = useRouter();
@@ -25,7 +26,8 @@ export default function ProductDetail() {
 
   return (
     <Protected>
-      <Container sx={{ mt: 4 }}>
+      <Layout>
+        <Container sx={{ mt: 4 }}>
         <Link href="/products"><Button variant="outlined">Back to Products</Button></Link>
         <Paper sx={{ p: 3, mt: 2 }}>
           <Grid container spacing={2}>
@@ -49,6 +51,7 @@ export default function ProductDetail() {
           </Grid>
         </Paper>
       </Container>
+      </Layout>
     </Protected>
   );
 }

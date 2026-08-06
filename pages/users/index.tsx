@@ -4,6 +4,7 @@ import { useUsersStore } from "../../src/stores/useUsersStore";
 import { Container, Typography, Table, TableHead, TableBody, TableRow, TableCell, TablePagination, TextField, Paper, Box, CircularProgress } from "@mui/material";
 import Link from "next/link";
 import debounce from "lodash.debounce";
+import Layout from "../../src/components/Layout";
 
 export default function UsersPage() {
   const { list, total, page, limit, loading, fetchUsers } = useUsersStore((s) => ({
@@ -38,7 +39,8 @@ export default function UsersPage() {
 
   return (
     <Protected>
-      <Container sx={{ mt: 4 }}>
+      <Layout>
+        <Container sx={{ mt: 4 }}>
         <Typography variant="h5" gutterBottom>Users</Typography>
         <Paper sx={{ p: 2 }}>
           <Box sx={{ display: "flex", gap: 2, mb: 2 }}>
@@ -84,6 +86,7 @@ export default function UsersPage() {
           )}
         </Paper>
       </Container>
+      </Layout>
     </Protected>
   );
 }

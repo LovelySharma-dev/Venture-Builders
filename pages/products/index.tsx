@@ -1,12 +1,36 @@
 import React, { useEffect, useCallback } from "react";
 import { Protected } from "../../src/components/Protected";
 import { useProductsStore } from "../../src/stores/useProductsStore";
-import { Container, Typography, Grid, Card, CardMedia, CardContent, CardActions, Button, TextField, MenuItem, Box, CircularProgress, Pagination } from "@mui/material";
+import {
+  Container,
+  Typography,
+  Grid,
+  Card,
+  CardMedia,
+  CardContent,
+  CardActions,
+  Button,
+  TextField,
+  MenuItem,
+  Box,
+  CircularProgress,
+  Pagination,
+} from "@mui/material";
 import Link from "next/link";
 import debounce from "lodash.debounce";
-
+import Layout from "../../src/components/Layout";
+import { Chip, Rating, Stack } from "@mui/material";
 export default function ProductsPage() {
-  const { list, total, page, limit, loading, fetchProducts, fetchCategories, categories } = useProductsStore((s) => ({
+  const {
+    list,
+    total,
+    page,
+    limit,
+    loading,
+    fetchProducts,
+    fetchCategories,
+    categories,
+  } = useProductsStore((s) => ({
     list: s.list,
     total: s.total,
     page: s.page,
@@ -27,7 +51,7 @@ export default function ProductsPage() {
     debounce((value: string) => {
       fetchProducts(0, limit, value, undefined);
     }, 400),
-    [fetchProducts, limit]
+    [fetchProducts, limit],
   );
 
   const handleCategoryChange = (cat: string | undefined) => {
@@ -38,44 +62,93 @@ export default function ProductsPage() {
 
   return (
     <Protected>
-      <Container sx={{ mt: 4 }}>
-        <Typography variant="h5">Products</Typography>
-        <Box sx={{ display: "flex", gap: 2, mt: 2, mb: 2 }}>
-          <TextField placeholder="Search products" onChange={(e) => onSearch(e.target.value)} sx={{ flex: 1 }} />
-          <TextField select placeholder="Category" onChange={(e) => handleCategoryChange(e.target.value || undefined)} sx={{ width: 220 }}>
-            <MenuItem value="">All</MenuItem>
-            {categories.map((c: string) => <MenuItem key={c} value={c}>{c}</MenuItem>)}
-          </TextField>
-        </Box>
-
-        {loading ? (
-          <Box sx={{ display: "flex", justifyContent: "center", p: 6 }}><CircularProgress /></Box>
-        ) : (
-          <>
-            <Grid container spacing={2}>
-              {list.map((p: any) => (
-                <Grid item xs={12} sm={6} md={4} key={p.id}>
-                  <Card>
-                    <CardMedia component="img" height="140" image={p.thumbnail || p.images?.[0]} alt={p.title} />
-                    <CardContent>
-                      <Typography variant="subtitle1">{p.title}</Typography>
-                      <Typography variant="body2">${p.price}</Typography>
-                      <Typography variant="caption">{p.category} • ⭐ {p.rating}</Typography>
-                    </CardContent>
-                    <CardActions>
-                      <Link href={`/products/${p.id}`} passHref><Button size="small">View</Button></Link>
-                    </CardActions>
-                  </Card>
-                </Grid>
+      <Layout>
+        <Container sx={{ mt: 4 }}>
+          <Typography variant="h5">Products</Typography>
+          <Box sx={{ display: "flex", gap: 2, mt: 2, mb: 2 }}>
+            <TextField
+              placeholder="Search products"
+              onChange={(e) => onSearch(e.target.value)}
+              sx={{ flex: 1 }}
+            />
+            <TextField
+              select
+              placeholder="Category"
+              onChange={(e) =>
+                handleCategoryChange(e.target.value || undefined)
+              }
+              sx={{ width: 220 }}
+            >
+              <MenuItem value="">All</MenuItem>
+              {categories.map((c) => (
+                <MenuItem key={c.slug} value={c.slug}>
+                  {c.name}
+                </MenuItem>
               ))}
-            </Grid>
+            </TextField>
+          </Box>
 
-            <Box sx={{ display: "flex", justifyContent: "center", mt: 3 }}>
-              <Pagination count={pagesCount} page={page + 1} onChange={(_, value) => fetchProducts(value - 1, limit, "", undefined)} />
+          {loading ? (
+            <Box sx={{ display: "flex", justifyContent: "center", p: 6 }}>
+              <CircularProgress />
             </Box>
-          </>
-        )}
-      </Container>
+          ) : (
+            <>
+              <Grid container spacing={2}>
+                {list.map((p: any) => (
+                  <Grid item xs={12} sm={6} md={4} key={p.id}>
+                    <Card>
+                      <CardMedia
+                        component="img"
+                        height="140"
+                        image={p.thumbnail || p.images?.[0]}
+                        alt={p.title}
+                      />
+                      <CardContent>
+                        <Typography variant="subtitle1">{p.title}</Typography>
+                        <Typography variant="body2">${p.price}</Typography>
+                        <Stack spacing={1} sx={{ mt: 1 }}>
+                          <Chip
+                            label={
+                              typeof p.category === "string"
+                                ? p.category
+                                : p.category?.name
+                            }
+                            size="small"
+                            color="primary"
+                          />
+
+                          <Rating
+                            value={p.rating}
+                            precision={0.5}
+                            readOnly
+                            size="small"
+                          />
+                        </Stack>
+                      </CardContent>
+                      <CardActions>
+                        <Link href={`/products/${p.id}`} passHref>
+                          <Button size="small">View</Button>
+                        </Link>
+                      </CardActions>
+                    </Card>
+                  </Grid>
+                ))}
+              </Grid>
+
+              <Box sx={{ display: "flex", justifyContent: "center", mt: 3 }}>
+                <Pagination
+                  count={pagesCount}
+                  page={page + 1}
+                  onChange={(_, value) =>
+                    fetchProducts(value - 1, limit, "", undefined)
+                  }
+                />
+              </Box>
+            </>
+          )}
+        </Container>
+      </Layout>
     </Protected>
   );
 }
