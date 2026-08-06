@@ -85,7 +85,7 @@ src/
 ## Installation
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/LovelySharma-dev/Venture-Builders.git
 
 cd help-study-abroad
 
@@ -162,9 +162,9 @@ Zustand was chosen because it is lightweight, simple to use, and requires minima
 
 ---
 
-## Caching Strategy
+### Caching Strategy
 
-Users and product list responses are cached inside the Zustand store with a time-based expiration. Cached data is reused when available, reducing unnecessary API requests and improving application responsiveness.
+Users and product data are cached inside Zustand with a short time-to-live (TTL). Before making an API request, the application checks the cache first. If valid cached data exists, it is reused instead of making another network request. This reduces unnecessary API calls and improves performance.
 
 ---
 

@@ -25,6 +25,7 @@ export const useUsersStore = create<UsersState>((set, get) => ({
   loading: false,
   query: "",
   cache: {},
+  // Fetch users from DummyJSON with pagination and search support.
   fetchUsers: async (page = 0, limit = 10, query = "") => {
     const skip = page * limit;
     const cacheKey = `users-${page}-${limit}-${query}`;

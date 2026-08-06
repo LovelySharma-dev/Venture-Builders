@@ -25,6 +25,8 @@ type ProductsState = {
   fetchCategories: () => Promise<void>;
 };
 
+// Cache data for 2 minutes to reduce unnecessary API requests
+// and improve user experience.
 const CACHE_TTL = 1000 * 60 * 2;
 
 export const useProductsStore = create<ProductsState>((set, get) => ({
@@ -71,6 +73,7 @@ export const useProductsStore = create<ProductsState>((set, get) => ({
   getProductById: async (id: number) => {
     const cacheKey = `product-${id}`;
     const { cache } = get();
+    // Return cached data if it is still valid.
     if (cache[cacheKey] && Date.now() - cache[cacheKey].ts < CACHE_TTL) {
       return cache[cacheKey].data;
     }
