@@ -117,6 +117,11 @@ export default function UsersPage() {
                               alignItems="center"
                             >
                               <Avatar
+                                sx={{
+                                  width: 90,
+                                  height: 90,
+                                  mb: 2,
+                                }}
                                 src={u.image}
                                 alt={`${u.firstName} ${u.lastName}`}
                               />

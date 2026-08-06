@@ -112,7 +112,17 @@ export default function ProductsPage() {
               <Grid container spacing={2}>
                 {list.map((p: any) => (
                   <Grid item xs={12} sm={6} md={4} key={p.id}>
-                    <Card>
+                    <Card
+                      sx={{
+                        height: "100%",
+                        borderRadius: 3,
+                        transition: "0.25s",
+                        "&:hover": {
+                          transform: "translateY(-6px)",
+                          boxShadow: 8,
+                        },
+                      }}
+                    >
                       <CardMedia
                         component="img"
                         height="140"
