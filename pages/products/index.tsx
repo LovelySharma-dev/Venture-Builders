@@ -1,4 +1,4 @@
-import React, { useEffect, useCallback } from "react";
+import React, { useEffect, useCallback, useState } from "react";
 import { Protected } from "../../src/components/Protected";
 import { useProductsStore } from "../../src/stores/useProductsStore";
 import {
@@ -21,7 +21,9 @@ import Link from "next/link";
 import debounce from "lodash.debounce";
 import Layout from "../../src/components/Layout";
 import { Chip, Rating, Stack } from "@mui/material";
+import ProductCard from "../../src/components/ProductCard";
 export default function ProductsPage() {
+  const [selectedCategory, setSelectedCategory] = useState("");
   const {
     list,
     total,
@@ -74,14 +76,18 @@ export default function ProductsPage() {
             />
             <TextField
               select
-              placeholder="Category"
-              onChange={(e) =>
-                handleCategoryChange(e.target.value || undefined)
-              }
+              label="Category"
+              value={selectedCategory}
+              onChange={(e) => {
+                const value = e.target.value;
+                setSelectedCategory(value);
+                handleCategoryChange(value || undefined);
+              }}
               sx={{ width: 220 }}
             >
               <MenuItem value="">All</MenuItem>
-              {categories.map((c) => (
+
+              {categories.map((c: any) => (
                 <MenuItem key={c.slug} value={c.slug}>
                   {c.name}
                 </MenuItem>
@@ -112,55 +118,7 @@ export default function ProductsPage() {
               <Grid container spacing={2}>
                 {list.map((p: any) => (
                   <Grid item xs={12} sm={6} md={4} key={p.id}>
-                    <Card
-                      sx={{
-                        height: "100%",
-                        borderRadius: 3,
-                        transition: "0.25s",
-                        "&:hover": {
-                          transform: "translateY(-6px)",
-                          boxShadow: 8,
-                        },
-                      }}
-                    >
-                      <CardMedia
-                        component="img"
-                        height="140"
-                        image={p.thumbnail || p.images?.[0]}
-                        alt={p.title}
-                      />
-
-                      <CardContent>
-                        <Typography variant="subtitle1">{p.title}</Typography>
-
-                        <Typography variant="body2">${p.price}</Typography>
-
-                        <Stack spacing={1} sx={{ mt: 1 }}>
-                          <Chip
-                            label={
-                              typeof p.category === "string"
-                                ? p.category
-                                : p.category?.name
-                            }
-                            size="small"
-                            color="primary"
-                          />
-
-                          <Rating
-                            value={p.rating}
-                            precision={0.5}
-                            readOnly
-                            size="small"
-                          />
-                        </Stack>
-                      </CardContent>
-
-                      <CardActions>
-                        <Link href={`/products/${p.id}`} passHref>
-                          <Button size="small">View</Button>
-                        </Link>
-                      </CardActions>
-                    </Card>
+                    <ProductCard product={p} />
                   </Grid>
                 ))}
               </Grid>

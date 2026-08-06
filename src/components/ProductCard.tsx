@@ -12,7 +12,11 @@ import {
   Stack,
 } from "@mui/material";
 
-function ProductCard({ product }: { product: any }) {
+type Props = {
+  product: any;
+};
+
+function ProductCard({ product }: Props) {
   return (
     <Card
       sx={{
@@ -33,16 +37,24 @@ function ProductCard({ product }: { product: any }) {
       />
 
       <CardContent>
-        <Typography variant="subtitle1">
+        <Typography variant="subtitle1" fontWeight={600}>
           {product.title}
         </Typography>
 
-        <Typography>
+        <Typography variant="body2" sx={{ mt: 1 }}>
           ${product.price}
         </Typography>
 
         <Stack spacing={1} sx={{ mt: 1 }}>
-          <Chip label={product.category} size="small" color="primary" />
+          <Chip
+            label={
+              typeof product.category === "string"
+                ? product.category
+                : product.category?.name
+            }
+            size="small"
+            color="primary"
+          />
 
           <Rating
             value={product.rating}
@@ -55,9 +67,7 @@ function ProductCard({ product }: { product: any }) {
 
       <CardActions>
         <Link href={`/products/${product.id}`}>
-          <Button size="small">
-            View
-          </Button>
+          <Button size="small">View</Button>
         </Link>
       </CardActions>
     </Card>
